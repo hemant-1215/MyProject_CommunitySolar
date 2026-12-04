@@ -1,3 +1,29 @@
+# Lab 4 Submission — Hemant (PES1UG25CS816)
+
+| Item | File |
+| --- | --- |
+| Gameplay video **before** changes | `Before update.mp4` |
+| Gameplay video **after** changes | `After update.mp4` |
+| LLM chat history | `chat history.pdf` |
+| Updated code | `main.py`, `game/` |
+| Report with before/after screenshots | [`PES1UG25CS816_HEMANT_LAB4.pdf`](PES1UG25CS816_HEMANT_LAB4.pdf), [`screenshots/`](screenshots/) |
+
+| Task | Done in | Result |
+| --- | --- | --- |
+| 1. Boundary bug | `game/player.py` — `_clamp_position()` | Player can no longer leave the 0–700 px screen |
+| 2. Dynamic difficulty | `game/game_engine.py`, `game/anvil.py` | Speed ×(1 + 0.015·t, max 2.0); spawn delay 700 → 280 ms |
+| 3. Warning tints | `game/anvil.py` — `warning_color` | grey < 7, orange 7–10, red ≥ 10 px/frame |
+| 4. Impact FX & shake | `game/game_engine.py` — `_spawn_impact()` | Dust particles + 7-frame ±3 px screen shake |
+
+| Before | After |
+| --- | --- |
+| ![](screenshots/01_before_player_off_screen.png) Player walked off-screen (x = −3872) | ![](screenshots/02_after_player_clamped_at_edge.png) Player clamped at x = 0 |
+| ![](screenshots/05_before_no_difficulty_scaling_56s.png) 56 s: still slow grey anvils | ![](screenshots/06_after_difficulty_and_warning_tints_56s.png) 56 s: fast red-tinted anvils, dust on impact |
+
+---
+
+# Assignment README (provided)
+
 # Anvil Dodge Repair Lab
 
 This project is a modular survival dodger game using **Pygame**. It introduces students to falling hazard mechanics, boundary management, collision detection, and survival time tracking within a clean, object-oriented codebase.
