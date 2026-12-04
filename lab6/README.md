@@ -41,5 +41,3 @@ coverage report -m
 coverage run --branch -m pytest BranchCoverageTest_PES1UG25CS816_house_painting_quote.py
 coverage report -m
 ```
-
-`test_house_painting_quote.py` is the earlier combined test suite, kept for reference.
