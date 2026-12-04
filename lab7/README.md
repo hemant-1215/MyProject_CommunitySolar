@@ -1,38 +1,39 @@
-# Lab 7 — Fuzzing for Input Validation Bugs
+# Lab 7 — Fuzzing for Input Validation Bugs (House Painting Quote)
 
-This lab hardens the provided house-painting input parser. Hypothesis generates ordinary, malformed, empty, Unicode, and null inputs to check that the parser functions return safely instead of crashing.
+Assigned repo: `SETAPESU26/L6_L7_63_house_painting_quote` (LAB7).
 
-## Files
+## Deliverables
+| File | Description |
+| --- | --- |
+| `house_painting_quote_parser.py` | Fixed module: all three functions handle any input without crashing |
+| `test_house_painting_quote_parser.py` | Completed Hypothesis tests (one per function, using try/except, 200 examples each) plus example tests |
+| [`PES1UG25CS816_HEMANT_LAB7.pdf`](PES1UG25CS816_HEMANT_LAB7.pdf) | Screenshots SS1–SS4, bugs found, fixes and reflection answers |
 
-- \`house_painting_quote_parser.py\`: validated parser functions and a small interactive demonstration.
-- \`test_house_painting_quote_parser.py\`: three property-based Hypothesis tests plus representative valid-input examples.
-- \`requirements.txt\`: pytest and Hypothesis dependencies.
+## Screenshots
+**SS1 — `python house_painting_quote_parser.py` on the buggy module (crashes on "12 by 10" and "120;bad;110")**
+![SS1](screenshots/SS1_buggy_module_run.png)
 
-## Safe-input behavior
+**SS2 — `pytest test_house_painting_quote_parser.py` failing on the buggy module (5 failed)**
+![SS2](screenshots/SS2_tests_fail_on_buggy_module.png)
 
-- \`clean_colour_name(value)\` returns a lowercase, underscore-separated name. Repeated whitespace is normalized. Non-string values return an empty string.
-- \`room_area(value)\` accepts positive whole-foot dimensions such as \`12x10\` or \`12 X 10\` and returns their product. Malformed, non-positive, non-string, or oversized dimensions return \`0\`.
-- \`total_wall_area(value)\` accepts semicolon-separated non-negative whole-foot areas such as \`120; 95; 110\`. If any token is malformed, or the input exceeds the parser's limits, it returns \`0\`.
+**SS3 — `python house_painting_quote_parser.py` on the fixed module (bad input returns 0, no crash)**
+![SS3](screenshots/SS3_fixed_module_run.png)
 
-Returning safe fallback values keeps malformed user input from terminating the program. The interactive demo uses these same functions.
+**SS4 — `pytest test_house_painting_quote_parser.py` passing on the fixed module (5 passed)**
+![SS4](screenshots/SS4_tests_pass_on_fixed_module.png)
 
-## Bugs found and fixes
+## Bugs found and fixed
+| Function | Crashing inputs found by Hypothesis | Fix |
+| --- | --- | --- |
+| `clean_colour_name` | `None`; repeated spaces gave `light___blue` | Type check; collapse all whitespace into one `_` |
+| `room_area` | `None`, `''`, `'X'`, `12 by 10` | Type check; validate `LENGTHxWIDTH` with a regex before `int()`; positive values only |
+| `total_wall_area` | `None`, `''`, `120;bad;110` | Type check; validate every `;` part as a whole number; size limits |
 
-- \`clean_colour_name\` crashed on \`None\` and treated tabs or repeated whitespace inconsistently. It now checks the input type and normalizes all whitespace.
-- \`room_area\` crashed for missing separators, extra separators, non-numeric dimensions, and \`None\`. It now validates the complete dimension string before converting it.
-- \`total_wall_area\` crashed for empty input, \`None\`, or a non-numeric wall segment. It now validates the complete list and returns a safe fallback if any part is invalid.
+Invalid input returns a safe value (`""` or `0`) instead of crashing the program.
 
-## Run the tests
-
-From this folder:
-
-\`\`\`sh
-python -m pip install -r requirements.txt
-python -m pytest
-\`\`\`
-
-Hypothesis runs 200 generated examples for each parser property test. To try the interactive demonstration:
-
-\`\`\`sh
+## Run
+```sh
+pip install -r requirements.txt
 python house_painting_quote_parser.py
-\`\`\`
+pytest test_house_painting_quote_parser.py
+```
