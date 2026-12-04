@@ -1,44 +1,45 @@
-# Lab 6 — House Painting Quote
+# Lab 6 — Code and Branch Coverage Analysis (House Painting Quote)
 
-This lab completes the house-painting quote module with automated tests for its normal cases, boundary conditions, and error paths.
+Assigned repo: `SETAPESU26/L6_L7_63_house_painting_quote` (LAB6). Module under test: `house_painting_quote.py`.
 
-## Files
+## Report
+- [PES1UG25CS816_HEMANT_LAB6.pdf](PES1UG25CS816_HEMANT_LAB6.pdf): coverage analysis with the terminal screenshots, the test-case design and the results.
 
-- `house_painting_quote.py`: quote, paint-quantity, and crew-duration functions from the provided assignment.
-- `test_house_painting_quote.py`: pytest tests covering valid inputs, threshold boundaries, and each validation/error branch.
-- `pytest.ini`: enables statement and branch coverage, and fails the run if coverage is below 100%.
-- `requirements.txt`: test and coverage tools.
+## Deliverables
+| Deliverable | File |
+| --- | --- |
+| Code coverage test cases | `CodeCoverageTest_PES1UG25CS816_house_painting_quote.py` |
+| Branch coverage test cases | `BranchCoverageTest_PES1UG25CS816_house_painting_quote.py` |
+| Terminal output screenshots | `screenshots/` |
 
-## Rules implemented by the provided module
+## Results
+| Test suite | Tests | Line coverage | Branch coverage |
+| --- | --- | --- | --- |
+| Starter (given) | 2 | 51% | 44% |
+| CodeCoverageTest | 11 | **100%** | 97% (misses 40→42, 42→44) |
+| BranchCoverageTest | 25 | 100% | **100%** |
 
-### Quote
+### Screenshots
+**Code coverage (100% line coverage)**
+![Code coverage](screenshots/01_code_coverage.png)
 
-- Supported paints are distemper (₹12/sq ft/coat), emulsion (₹20), and enamel (₹30).
-- Area must be positive and coats must be at least one.
-- Distemper is not allowed for exterior work; exterior quotes add ₹5 per sq ft.
-- Areas above 2,000 sq ft receive a 10% discount.
-- The minimum quote is ₹5,000.
+**Code-coverage tests viewed with `--branch`: lines are 100% but two branches are missed**
+![Code tests branch view](screenshots/02_code_tests_branch_view.png)
 
-### Paint quantity
-
-- Smooth surfaces cover 100 sq ft per litre; rough surfaces cover 60 sq ft per litre.
-- Paint is rounded up to whole litres.
-- Other surface labels raise `ValueError`.
-
-### Crew duration
-
-- A painter covers 400 sq ft per day.
-- The work duration is rounded up to whole days.
-- Wallpaper removal adds two days.
-- At least one painter is required.
+**Branch coverage (100% branch coverage)**
+![Branch coverage](screenshots/03_branch_coverage.png)
 
 ## Run
-
-From this folder:
-
 ```sh
-python -m pip install -r requirements.txt
-python -m pytest
+pip install -r requirements.txt
+
+# Code (line) coverage
+coverage run -m pytest CodeCoverageTest_PES1UG25CS816_house_painting_quote.py
+coverage report -m
+
+# Branch coverage
+coverage run --branch -m pytest BranchCoverageTest_PES1UG25CS816_house_painting_quote.py
+coverage report -m
 ```
 
-The pytest configuration enables branch coverage and requires 100% coverage of `house_painting_quote.py`. A successful run prints the measured coverage percentage and missing-line report (which should be empty).
+`test_house_painting_quote.py` is the earlier combined test suite, kept for reference.
